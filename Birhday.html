@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday Mariem 💗</title>
+  <link rel="stylesheet" href="Birthday2.css">
+</head>
+<body>
+
+  <div id="hearts-container"></div>
+
+  <div class="card">
+    <div class="top-ribbon">✨ SPECIAL DAY ✨</div>
+
+    <div class="main-photo-wrapper">
+      <div class="glow-ring"></div>
+      <img src="931795224_1063182403453924_7177156887438523398_n.jpg" alt="Mariem" class="main-photo" onclick="openLightbox(this.src)">
+      <span class="badge">👑 Queen of My Heart</span>
+    </div>
+
+    <h1>Happy Birthday, My Love</h1>
+    <span class="name-title">Mariem (Mummy) 💗</span>
+    
+    <div class="love-letter">
+      Today is all about celebrating the most breathtaking soul in my life. 
+      From the moment you walked into my world, you turned every ordinary day into pure magic. 
+      You are my safe place, my biggest blessing, my best friend, and the love of my life. 
+      Thank you for your endless warmth, your smile that melts my heart, and for simply being you.
+      <span>I fall deeper in love with you with every heartbeat. 💗</span>
+    </div>
+
+    <div class="gallery-title">💗 My Favorite View 💗</div>
+    <div class="gallery">
+      <div class="polaroid" style="--rot: -4deg;" onclick="openLightbox('930123130_1460519378855673_2729794296806218072_n.jpg')">
+        <img src="930123130_1460519378855673_2729794296806218072_n.jpg" alt="Mariem 2">
+        <span>My Sweetest Smile</span>
+      </div>
+      <div class="polaroid" style="--rot: 3deg;" onclick="openLightbox('930340524_1138814692274046_827643148258919033_n.jpg')">
+        <img src="930340524_1138814692274046_827643148258919033_n.jpg" alt="Mariem 3">
+        <span>Pure Beauty</span>
+      </div>
+      <div class="polaroid" style="--rot: -3deg;" onclick="openLightbox('930495480_2770650090004524_6495116461264607847_n.jpg')">
+        <img src="930495480_2770650090004524_6495116461264607847_n.jpg" alt="Mariem 4">
+        <span>Angel on Earth</span>
+      </div>
+    </div>
+
+    <div class="surprise-section">
+      <p class="tap-hint" id="tap-hint">Tap the sealed envelope to open your secret letter 💗</p>
+      
+      <div class="envelope-wrapper" id="envelope" onclick="toggleEnvelope()">
+        <div class="envelope-back"></div>
+        <div class="letter-sheet">
+          <p id="love-note"></p>
+          <span class="next-note-tip" id="tip-text">Tap for the next line 💗</span>
+        </div>
+        <div class="envelope-front"></div>
+        <div class="envelope-flap"></div>
+        <div class="wax-seal">💗</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="lightbox" class="lightbox" onclick="closeLightbox()">
+    <img id="lightbox-img" src="" alt="Full View">
+  </div>
+
+  <script>
+    const loveNotes = [
+      "You are my today and all of my tomorrows. Happy Birthday, my sweet Mummy! I love you endlessly 💗✨",
+      "If I had a flower for every time I thought of you, I could walk through my own garden forever. Happy Birthday Mariem! 🌹💗",
+      "In a sea of people, my eyes will always search for you. Wishing you a year as breathtaking as your soul 🎂💗",
+      "Words will never be enough to describe my love for you... And that’s all, you are my forever and my everything. Happy Birthday, my Mummy 💗👑"
+    ];
+
+    let noteIndex = 0;
+    let isOpened = false;
+    const container = document.getElementById('hearts-container');
+
+    function createHeart(burst = false) {
+      const heart = document.createElement('div');
+      heart.classList.add('floating-heart');
+      heart.innerText = '💗';
+      heart.style.left = Math.random() * 100 + 'vw';
+      
+      const size = Math.random() * 22 + 14;
+      heart.style.fontSize = size + 'px';
+      heart.style.opacity = Math.random() * 0.5 + 0.5;
+      
+      const duration = burst ? (Math.random() * 2 + 2) : (Math.random() * 3.5 + 3);
+      heart.style.animationDuration = duration + 's';
+      
+      container.appendChild(heart);
+      setTimeout(() => heart.remove(), duration * 1000);
+    }
+
+    for (let i = 0; i < 20; i++) {
+      setTimeout(() => createHeart(false), i * 120);
+    }
+    setInterval(() => createHeart(false), 140);
+
+    function toggleEnvelope() {
+      const envelope = document.getElementById('envelope');
+      const noteText = document.getElementById('love-note');
+      const hint = document.getElementById('tap-hint');
+      const tipText = document.getElementById('tip-text');
+
+      if (!isOpened) {
+        envelope.classList.add('open');
+        isOpened = true;
+        hint.innerText = "A piece of my heart for you 💗";
+      }
+
+      noteText.innerText = loveNotes[noteIndex];
+
+      if (noteIndex === loveNotes.length - 1) {
+        tipText.innerText = "The End... Forever Yours 💗";
+      } else {
+        tipText.innerText = "Tap for the next line 💗";
+      }
+
+      noteIndex = (noteIndex + 1) % loveNotes.length;
+
+      for (let i = 0; i < 65; i++) {
+        setTimeout(() => createHeart(true), i * 25);
+      }
+    }
+
+    function openLightbox(src) {
+      document.getElementById('lightbox-img').src = src;
+      document.getElementById('lightbox').style.display = 'flex';
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightbox').style.display = 'none';
+    }
+  </script>
+
+</body>
+</html>
